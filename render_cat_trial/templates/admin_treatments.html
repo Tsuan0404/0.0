@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}療法管理{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <div class="card">
+    <h2>新增療法</h2>
+    <form method="post">
+      <label>療法名稱</label>
+      <input name="name" required>
+      <label>說明</label>
+      <textarea name="description"></textarea>
+      <div style="margin-top:14px;"><button type="submit">新增療法</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>療法列表</h2>
+    <table>
+      <thead><tr><th>名稱</th><th>說明</th></tr></thead>
+      <tbody>
+      {% for treatment in treatments %}
+        <tr><td>{{ treatment.name }}</td><td>{{ treatment.description or '-' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

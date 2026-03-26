@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}貓咪臨床試驗管理系統{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f7f8fb; margin:0; color:#1f2937; }
+    .nav { background:#111827; color:white; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+    .nav a { color:white; text-decoration:none; margin-left:14px; }
+    .container { max-width:1100px; margin:24px auto; padding:0 16px; }
+    .card { background:white; border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(0,0,0,.06); margin-bottom:18px; }
+    .grid { display:grid; gap:16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    label { display:block; font-weight:700; margin-bottom:6px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; box-sizing:border-box; }
+    textarea { min-height: 90px; }
+    button, .btn { background:#2563eb; color:white; border:none; border-radius:10px; padding:10px 14px; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn.secondary { background:#374151; }
+    .alert { background:#fef3c7; padding:12px 14px; border-radius:12px; margin-bottom:14px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:10px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    .muted { color:#6b7280; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#e5e7eb; }
+    .Recovered { background:#dcfce7; color:#166534; }
+    .Improving { background:#dbeafe; color:#1d4ed8; }
+    .Ongoing { background:#fef3c7; color:#92400e; }
+    .Worsened { background:#fee2e2; color:#991b1b; }
+    .Registered { background:#e5e7eb; color:#374151; }
+    @media (max-width: 800px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div><a href="{{ url_for('index') }}"><strong>貓咪臨床試驗管理系統</strong></a></div>
+    <div>
+      {% if session.get('admin_logged_in') %}
+        <a href="{{ url_for('admin_dashboard') }}">儀表板</a>
+        <a href="{{ url_for('admin_groups') }}">組別管理</a>
+        <a href="{{ url_for('admin_treatments') }}">療法管理</a>
+        <a href="{{ url_for('admin_logout') }}">登出</a>
+      {% else %}
+        <a href="{{ url_for('admin_login') }}">管理後台</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert">
+          {% for message in messages %}<div>{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

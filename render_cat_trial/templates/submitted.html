@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}登記成功{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>登記成功</h1>
+  <p>您的患貓編號為：<strong>#{{ cat.id }}</strong></p>
+  <p>貓咪：{{ cat.cat_name }}</p>
+  <p>飼主：{{ cat.owner_name }}</p>
+  <a class="btn" href="{{ url_for('index') }}">返回首頁</a>
+</div>
+{% endblock %}

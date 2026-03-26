@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}組別管理{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <div class="card">
+    <h2>新增組別</h2>
+    <form method="post">
+      <label>組別名稱</label>
+      <input name="name" required>
+      <label>說明</label>
+      <textarea name="description"></textarea>
+      <label>綁定療法</label>
+      {% for treatment in treatments %}
+        <label style="display:flex; gap:8px; align-items:center; font-weight:400;">
+          <input type="checkbox" name="treatment_ids" value="{{ treatment.id }}" style="width:auto;"> {{ treatment.name }}
+        </label>
+      {% endfor %}
+      <div style="margin-top:14px;"><button type="submit">新增組別</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>現有組別</h2>
+    <table>
+      <thead><tr><th>名稱</th><th>說明</th><th>療法</th></tr></thead>
+      <tbody>
+      {% for group in groups %}
+        <tr>
+          <td>{{ group.name }}</td>
+          <td>{{ group.description or '-' }}</td>
+          <td>
+            {% if group.group_treatments %}
+              {{ group.group_treatments | map(attribute='treatment.name') | join(', ') }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

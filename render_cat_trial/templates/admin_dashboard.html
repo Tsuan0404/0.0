@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}儀表板{% endblock %}
+{% block content %}
+<div class="grid grid-3">
+  <div class="card"><div class="muted">總患貓數</div><h2>{{ total_cats }}</h2></div>
+  <div class="card"><div class="muted">整體康復率</div><h2>{{ overall_rate }}%</h2></div>
+  <div class="card"><div class="muted">追蹤中個案</div><h2>{{ active_followup }}</h2></div>
+</div>
+<div class="grid grid-2">
+  <div class="card">
+    <h2>各組康復率</h2>
+    <table>
+      <thead><tr><th>組別</th><th>個案數</th><th>康復數</th><th>康復率</th></tr></thead>
+      <tbody>
+      {% for stat in group_stats %}
+        <tr><td>{{ stat.group.name }}</td><td>{{ stat.total }}</td><td>{{ stat.recovered }}</td><td>{{ stat.recovery_rate }}%</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>症狀頻率排名</h2>
+    <table>
+      <thead><tr><th>症狀</th><th>次數</th></tr></thead>
+      <tbody>
+      {% for symptom, count in symptoms %}
+        <tr><td>{{ symptom }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card">
+  <h2>患貓列表</h2>
+  <table>
+    <thead><tr><th>ID</th><th>貓名</th><th>飼主</th><th>組別</th><th>狀態</th><th>建立時間</th><th></th></tr></thead>
+    <tbody>
+      {% for cat in cats %}
+      <tr>
+        <td>#{{ cat.id }}</td>
+        <td>{{ cat.cat_name }}</td>
+        <td>{{ cat.owner_name }}</td>
+        <td>{{ cat.group.name if cat.group else '未分組' }}</td>
+        <td><span class="pill {{ cat.status }}">{{ cat.status }}</span></td>
+        <td>{{ cat.created_at.strftime('%Y-%m-%d') }}</td>
+        <td><a class="btn secondary" href="{{ url_for('admin_cat_detail', cat_id=cat.id) }}">查看</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

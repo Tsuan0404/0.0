@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}患貓詳情{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <div class="card">
+    <h2>{{ cat.cat_name }} <span class="muted">#{{ cat.id }}</span></h2>
+    <p><strong>飼主：</strong>{{ cat.owner_name }}</p>
+    <p><strong>聯絡：</strong>{{ cat.contact }}</p>
+    <p><strong>狀態：</strong><span class="pill {{ cat.status }}">{{ cat.status }}</span></p>
+    <p><strong>組別：</strong>{{ cat.group.name if cat.group else '未分組' }}</p>
+    {% if cat.notes %}<p><strong>初始備註：</strong>{{ cat.notes }}</p>{% endif %}
+    {% if cat.photo_filename %}
+      <p><strong>照片：</strong></p>
+      <img src="{{ url_for('uploaded_file', filename=cat.photo_filename) }}" style="max-width:100%; border-radius:12px;">
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>更新資料</h2>
+    <form method="post">
+      <label>重新分配組別</label>
+      <select name="group_id">
+        <option value="">未分組</option>
+        {% for group in groups %}
+          <option value="{{ group.id }}" {% if cat.group_id == group.id %}selected{% endif %}>{{ group.name }}</option>
+        {% endfor %}
+      </select>
+      <label>狀態</label>
+      <select name="status">
+        {% for status in ['Registered', 'Ongoing', 'Improving', 'Worsened', 'Recovered'] %}
+          <option value="{{ status }}" {% if cat.status == status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+      </select>
+      <label>追蹤記錄</label>
+      <textarea name="notes"></textarea>
+      <div style="margin-top:14px;"><button type="submit">儲存更新</button></div>
+    </form>
+  </div>
+</div>
+<div class="grid grid-2">
+  <div class="card">
+    <h2>初診症狀</h2>
+    <table>
+      <thead><tr><th>症狀</th><th>嚴重度</th></tr></thead>
+      <tbody>
+      {% for symptom in symptoms %}
+        <tr><td>{{ symptom }}</td><td>{{ severity[symptom] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>追蹤紀錄</h2>
+    {% if followup_records %}
+      {% for record in followup_records %}
+        <div style="border-left:3px solid #2563eb; padding-left:12px; margin-bottom:14px;">
+          <div><strong>{{ record.created_at.strftime('%Y-%m-%d %H:%M') }}</strong></div>
+          <div><span class="pill {{ record.status }}">{{ record.status }}</span></div>
+          <div>{{ record.notes or '-' }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">尚無追蹤紀錄。</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

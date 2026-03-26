@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}飼主公開登記{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>患貓臨床試驗登記</h1>
+  <p class="muted">填寫基本資料、勾選症狀、上傳照片，提交後會自動產生患貓編號。</p>
+</div>
+<form method="post" enctype="multipart/form-data">
+  <div class="card grid grid-2">
+    <div><label>貓咪名字</label><input name="cat_name" required></div>
+    <div><label>飼主姓名</label><input name="owner_name" required></div>
+    <div><label>聯絡方式</label><input name="contact" required></div>
+    <div>
+      <label>試驗組別</label>
+      <select name="group_id">
+        <option value="">由醫師分配</option>
+        {% for group in groups %}
+          <option value="{{ group.id }}">{{ group.name }}{% if group.description %}｜{{ group.description }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div><label>照片上傳</label><input type="file" name="photo" accept="image/*"></div>
+    <div><label>備註</label><textarea name="notes"></textarea></div>
+  </div>
+  <div class="card">
+    <h3>症狀與嚴重度</h3>
+    <div class="grid grid-2">
+      {% for symptom in symptoms %}
+      <div style="border:1px solid #e5e7eb; border-radius:12px; padding:14px;">
+        <label style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" name="symptom_{{ symptom }}" value="1" style="width:auto;"> {{ symptom }}
+        </label>
+        <label class="muted">嚴重度 1-5</label>
+        <input type="range" min="1" max="5" value="3" name="severity_{{ symptom }}">
+      </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top:16px;"><button type="submit">提交登記</button></div>
+  </div>
+</form>
+{% endblock %}
